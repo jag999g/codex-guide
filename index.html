@@ -1,287 +1,1783 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Codex для новичков — шпаргалка</title>
-<meta name="description" content="Простое объяснение: что такое Codex, чем он отличается от ChatGPT, и зачем он нужен новичкам.">
-<style>
-  :root {
-    --bg: #0e0f1a;
-    --card: #171927;
-    --card2: #1d2033;
-    --text: #e8eaf2;
-    --muted: #9aa0b8;
-    --accent: #6c7bff;
-    --accent2: #8b5cf6;
-    --green: #34d399;
-    --pink: #f472b6;
-    --yellow: #fbbf24;
-    --border: rgba(255,255,255,0.08);
-  }
-  * { margin:0; padding:0; box-sizing:border-box; }
-  html { scroll-behavior:smooth; }
-  body {
-    font-family: 'Segoe UI', system-ui, -apple-system, Roboto, sans-serif;
-    background: var(--bg);
-    color: var(--text);
-    line-height: 1.6;
-    -webkit-font-smoothing: antialiased;
-  }
-  .wrap { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Что такое Codex и зачем он нужен</title>
+  <meta name="description" content="Простое объяснение, что такое Codex, чем он отличается от ChatGPT, что с ним можно сделать без опыта в программировании и с чего начать за десять минут.">
+  <meta name="theme-color" content="#FAF9F5">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%233A5A78'/%3E%3Cpath d='M13 10l-4 6 4 6M19 10l4 6-4 6' fill='none' stroke='%23FFFFFF' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
 
-  /* ---------- HERO ---------- */
-  .hero {
-    position: relative;
-    padding: 70px 0 60px;
-    text-align: center;
-    overflow: hidden;
-    background: radial-gradient(1200px 500px at 50% -10%, rgba(108,123,255,0.25), transparent 60%),
-                radial-gradient(800px 400px at 85% 110%, rgba(139,92,246,0.15), transparent 60%);
-  }
-  .hero .badge {
-    display: inline-flex; align-items:center;
-    gap: 8px;
-    background: var(--card);
-    border: 1px solid var(--border);
-    border-radius: 999px;
-    padding: 8px 18px;
-    font-size: 14px;
-    color: var(--muted);
-    margin-bottom: 26px;
-  }
-  .hero .badge .dot { width:10px; height:10px; border-radius:50%; background: var(--green); box-shadow:0 0 12px var(--green); }
-  .hero h1 { font-size: clamp(34px, 6vw, 56px); font-weight: 800; letter-spacing: -1px; line-height:1.15; }
-  .hero h1 span { background: linear-gradient(90deg, var(--accent), var(--accent2)); -webkit-background-clip:text; background-clip:text; -webkit-text-fill-color:transparent; }
-  .hero p.sub { max-width: 620px; margin: 20px auto 0; color: var(--muted); font-size: 18px; }
-  .hero .formula {
-    margin: 30px auto 0;
-    display:inline-flex; flex-wrap:wrap; align-items:center; gap:12px;
-    background: var(--card);
-    border:1px solid var(--border);
-    padding: 16px 26px;
-    border-radius: 18px;
-    font-size: clamp(20px, 4vw, 28px);
-    font-weight: 700;
-  }
-  .pill { padding: 6px 18px; border-radius: 999px; font-size: .8em; }
-  .pill.chat { background: rgba(251,191,36,0.15); color: var(--yellow); border:1px solid rgba(251,191,36,0.35); }
-  .pill.codex { background: rgba(108,123,255,0.15); color: var(--accent); border:1px solid rgba(108,123,255,0.4); }
-  .formula .arrow { color: var(--muted); }
+  <!-- Превью ссылки в мессенджерах и соцсетях -->
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="ru_RU">
+  <meta property="og:title" content="Что такое Codex и зачем он нужен">
+  <meta property="og:description" content="Спокойное объяснение без сложных терминов: что умеет Codex, чем отличается от ChatGPT, что можно сделать без опыта в программировании и с чего начать.">
+  <meta property="og:url" content="https://jag999g.github.io/codex-guide/">
+  <meta property="og:image" content="https://jag999g.github.io/codex-guide/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <style>
+    /* ==========================================================================
+       Цветовые переменные и системная типографика (светлая и тёмная темы)
+       ========================================================================== */
+    :root {
+      --bg-page: #FAF9F5;
+      --bg-card: #FFFFFF;
+      --bg-subtle: #F3F1EA;
+      --bg-accent-soft: #EEF3F7;
+      --bg-sage-soft: #EEF4F1;
 
-  /* ---------- SECTIONS ---------- */
-  section { padding: 56px 0; }
-  h2.sec { font-size: clamp(26px, 4vw, 34px); font-weight:800; margin-bottom: 10px; }
-  .sec-sub { color: var(--muted); margin-bottom: 36px; max-width: 680px; }
+      --border-color: #E5E2DA;
+      --border-strong: #D3CFC4;
 
-  /* ---------- WHAT IS CODEX (cards) ---------- */
-  .grid4 { display:grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 18px; }
-  .card { background: var(--card); border:1px solid var(--border); border-radius: 20px; padding: 24px; transition: transform .25s, border-color .25s; }
-  .card:hover { transform: translateY(-4px); border-color: var(--accent); }
-  .card .ico { font-size: 30px; margin-bottom: 12px; }
-  .card h3 { font-size: 18px; margin-bottom: 8px; }
-  .card p { color: var(--muted); font-size: 14.5px; }
+      --text-primary: #1F2328;
+      --text-secondary: #545B64;
+      --text-muted: #767E87;
 
-  /* ---------- COMPARISON ---------- */
-  .compare { display:grid; grid-template-columns: 1fr 1fr; gap: 20px; }
-  .vs-holder { display:flex; align-items:center; justify-content:center; margin: -16px 0; }
-  .vs { width:56px; height:56px; border-radius:50%; display:flex; align-items:center; justify-content:center; background: linear-gradient(135deg, var(--yellow), var(--pink)); color:#0e0f1a; font-weight:800; box-shadow: 0 8px 30px rgba(244,114,182,.3); }
-  .cbox { background: var(--card); border:1px solid var(--border); border-radius: 22px; padding: 28px; }
-  .cbox.chat { border-top: 3px solid var(--yellow); }
-  .cbox.codex { border-top: 3px solid var(--accent); }
-  .cbox h3 { font-size: 22px; margin-bottom: 4px; }
-  .cbox .tag { font-size:13px; color: var(--muted); margin-bottom: 18px; }
-  .cbox ul { list-style:none; }
-  .cbox li { display:flex; gap:10px; padding: 8px 0; color: var(--text); opacity:.92; font-size:15px; }
-  .cbox li::before { content:"•"; color: var(--pink); font-weight:800; }
-  .cbox.codex li::before { color: var(--accent); }
-  .cbox .result { margin-top: 16px; background: var(--card2); border-radius: 12px; padding: 12px 16px; font-size: 14px; color: var(--muted); }
+      --accent-primary: #3A5A78;
+      --accent-primary-hover: #2E4861;
+      --accent-secondary: #3B6E5C;
+      --accent-secondary-hover: #2F594A;
 
-  /* ---------- ALOGY ---------- */
-  .analogy { display:grid; grid-template-columns: 1fr 1fr; gap: 20px; }
-  .an { background: var(--card); border:1px solid var(--border); border-radius: 22px; padding: 28px; }
-  .an .emoji { font-size: 38px; }
-  .an h4 { font-size: 20px; margin: 12px 0 8px; }
-  .an p { color: var(--muted); font-size: 15px; }
+      --feedback-correct-bg: #EEF5F2;
+      --feedback-correct-border: #B9D4C9;
+      --feedback-correct-text: #274D3F;
 
-  /* ---------- QUIZ ---------- */
-  .quiz { background: linear-gradient(135deg, rgba(108,123,255,.12), rgba(139,92,246,.12)); border:1px solid var(--border); border-radius: 24px; padding: 32px; }
-  .quiz h3 { font-size: 24px; margin-bottom: 20px; }
-  .q { margin-bottom: 12px; }
-  .q button { width:100%; text-align:left; background: var(--card); border:1px solid var(--border); color: var(--text); padding: 14px 18px; border-radius: 14px; font-size:15px; cursor:pointer; transition: border-color .2s, background .2s; }
-  .q button:hover { border-color: var(--accent); }
-  .q button.correct { border-color: var(--green); background: rgba(52,211,153,.12); }
-  .q button.wrong { border-color: #f87171; background: rgba(248,113,113,.12); }
-  .q .feedback { font-size: 14px; margin-top: 8px; min-height: 0; display:none; }
-  .q .feedback.show { display:block; }
-  .q .feedback.ok { color: var(--green); }
-  .q .feedback.no { color: #f87171; }
+      --feedback-neutral-bg: #F4F1EA;
+      --feedback-neutral-border: #D9D3C5;
+      --feedback-neutral-text: #3A3F45;
 
-  /* ---------- FOOTER ---------- */
-  footer { border-top: 1px solid var(--border); padding: 30px 0 50px; text-align:center; color: var(--muted); font-size: 14px; }
+      --shadow-card: 0 1px 2px rgba(31, 35, 40, 0.04);
+      --radius-sm: 8px;
+      --radius-md: 12px;
+      --radius-lg: 16px;
 
-  @media (max-width: 760px) {
-    .compare { grid-template-columns: 1fr; }
-    .vs-holder { margin: 8px 0; }
-    .analogy { grid-template-columns: 1fr; }
-    .hero { padding: 50px 0 44px; }
-  }
-</style>
+      --font-sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+      --font-serif: Georgia, 'Times New Roman', serif;
+    }
+
+    [data-theme="dark"] {
+      --bg-page: #16181A;
+      --bg-card: #1F2226;
+      --bg-subtle: #262A2F;
+      --bg-accent-soft: #212B35;
+      --bg-sage-soft: #1F2D28;
+
+      --border-color: #2E3339;
+      --border-strong: #3E454D;
+
+      --text-primary: #E8E6E1;
+      --text-secondary: #B2B8BF;
+      --text-muted: #889099;
+
+      --accent-primary: #7FA4C7;
+      --accent-primary-hover: #96B7D6;
+      --accent-secondary: #7DB29F;
+      --accent-secondary-hover: #93C4B2;
+
+      --feedback-correct-bg: #1E2C27;
+      --feedback-correct-border: #355248;
+      --feedback-correct-text: #B8DCCE;
+
+      --feedback-neutral-bg: #26292E;
+      --feedback-neutral-border: #3D434B;
+      --feedback-neutral-text: #D5D9DE;
+
+      --shadow-card: 0 1px 3px rgba(0, 0, 0, 0.22);
+    }
+
+    /* ==========================================================================
+       Базовые стили и сброс
+       ========================================================================== */
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg-page);
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      font-size: 16px;
+      line-height: 1.65;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    h1, h2, h3, h4, p, ul, ol {
+      margin-top: 0;
+    }
+
+    h1, h2 {
+      font-family: var(--font-serif);
+      font-weight: 400;
+      letter-spacing: -0.01em;
+      color: var(--text-primary);
+    }
+
+    button {
+      font-family: var(--font-sans);
+      cursor: pointer;
+    }
+
+    button:focus-visible {
+      outline: 2px solid var(--accent-primary);
+      outline-offset: 2px;
+    }
+
+    /* ==========================================================================
+       Верхняя панель
+       ========================================================================== */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background-color: var(--bg-page);
+      background-color: color-mix(in srgb, var(--bg-page) 92%, transparent);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border-color);
+      transition: background-color 0.25s ease, border-color 0.25s ease;
+    }
+
+    .topbar-inner {
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 12px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .topbar-label {
+      font-size: 13px;
+      color: var(--text-muted);
+      letter-spacing: 0.02em;
+    }
+
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn-ghost {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-color);
+      background-color: var(--bg-card);
+      color: var(--text-secondary);
+      font-size: 13px;
+      line-height: 1.2;
+      transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+    }
+
+    .btn-ghost:hover {
+      border-color: var(--border-strong);
+      color: var(--text-primary);
+      background-color: var(--bg-subtle);
+    }
+
+    .btn-ghost svg {
+      width: 15px;
+      height: 15px;
+      flex-shrink: 0;
+    }
+
+    /* ==========================================================================
+       Основной контейнер и ритм секций
+       ========================================================================== */
+    .container {
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 48px 20px 72px;
+    }
+
+    .section {
+      margin-top: 64px;
+    }
+
+    .section-header {
+      margin-bottom: 24px;
+    }
+
+    .section-title {
+      font-size: 26px;
+      line-height: 1.3;
+      margin-bottom: 10px;
+    }
+
+    .section-lead {
+      font-size: 16px;
+      color: var(--text-secondary);
+      margin-bottom: 0;
+      max-width: 660px;
+    }
+
+    /* ==========================================================================
+       1. Первый экран (Hero)
+       ========================================================================== */
+    .hero {
+      padding-top: 8px;
+    }
+
+    .hero-title {
+      font-size: clamp(30px, 5vw, 42px);
+      line-height: 1.2;
+      margin-bottom: 16px;
+    }
+
+    .hero-subtitle {
+      font-size: 18px;
+      line-height: 1.6;
+      color: var(--text-secondary);
+      max-width: 650px;
+      margin-bottom: 32px;
+    }
+
+    .formula-box {
+      display: grid;
+      grid-template-columns: 1fr 1px 1fr;
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-card);
+      overflow: hidden;
+    }
+
+    .formula-card {
+      padding: 24px 28px;
+    }
+
+    .formula-divider {
+      background-color: var(--border-color);
+      width: 1px;
+    }
+
+    .formula-name {
+      display: inline-block;
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+
+    .formula-name--chat {
+      color: var(--accent-primary);
+    }
+
+    .formula-name--codex {
+      color: var(--accent-secondary);
+    }
+
+    .formula-desc {
+      font-family: var(--font-serif);
+      font-size: 20px;
+      line-height: 1.4;
+      color: var(--text-primary);
+      margin: 0;
+    }
+
+    /* ==========================================================================
+       2. Четыре действия (сетка 2x2)
+       ========================================================================== */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 24px;
+      box-shadow: var(--shadow-card);
+      transition: border-color 0.2s ease, background-color 0.25s ease;
+    }
+
+    .card-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: var(--radius-sm);
+      background-color: var(--bg-subtle);
+      color: var(--accent-primary);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 14px;
+    }
+
+    .card-icon svg {
+      width: 20px;
+      height: 20px;
+    }
+
+    .card-title {
+      font-size: 17px;
+      font-weight: 600;
+      line-height: 1.35;
+      margin-bottom: 8px;
+      color: var(--text-primary);
+    }
+
+    .card-text {
+      font-size: 15px;
+      color: var(--text-secondary);
+      margin-bottom: 0;
+    }
+
+    /* ==========================================================================
+       3. Сравнение ChatGPT и Codex
+       ========================================================================== */
+    .compare-card {
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+    }
+
+    .compare-tag {
+      display: inline-block;
+      align-self: flex-start;
+      font-size: 12px;
+      font-weight: 500;
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+    }
+
+    .compare-tag--chat {
+      background-color: var(--bg-accent-soft);
+      color: var(--accent-primary);
+    }
+
+    .compare-tag--codex {
+      background-color: var(--bg-sage-soft);
+      color: var(--accent-secondary);
+    }
+
+    .compare-title {
+      font-family: var(--font-serif);
+      font-size: 22px;
+      font-weight: 400;
+      margin-bottom: 14px;
+    }
+
+    .compare-list {
+      list-style: none;
+      padding: 0;
+      margin: 0 0 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .compare-list li {
+      position: relative;
+      padding-left: 18px;
+      font-size: 15px;
+      color: var(--text-secondary);
+    }
+
+    .compare-list li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 10px;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background-color: var(--border-strong);
+    }
+
+    .compare-note {
+      margin-top: auto;
+      padding-top: 14px;
+      border-top: 1px solid var(--border-color);
+      font-size: 14px;
+      color: var(--text-muted);
+      margin-bottom: 0;
+    }
+
+    /* ==========================================================================
+       4. Образ из жизни — мастерская
+       ========================================================================== */
+    .metaphor-card {
+      background-color: var(--bg-subtle);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 24px;
+    }
+
+    .metaphor-title {
+      font-family: var(--font-serif);
+      font-size: 19px;
+      font-weight: 400;
+      margin-bottom: 10px;
+      color: var(--text-primary);
+    }
+
+    /* ==========================================================================
+       5. Примеры для человека без опыта
+       ========================================================================== */
+    .example-card {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .example-part {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .example-label {
+      font-size: 12px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--text-muted);
+    }
+
+    .example-label--result {
+      color: var(--accent-secondary);
+    }
+
+    .example-divider {
+      height: 1px;
+      background-color: var(--border-color);
+    }
+
+    /* ==========================================================================
+       6. Как это выглядит на практике (шаги 01–04)
+       ========================================================================== */
+    .steps-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .step-item {
+      display: grid;
+      grid-template-columns: 48px 1fr;
+      gap: 16px;
+      align-items: start;
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 20px 24px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .step-num {
+      font-family: var(--font-serif);
+      font-size: 22px;
+      line-height: 1.2;
+      color: var(--accent-primary);
+    }
+
+    .step-content h3 {
+      font-size: 16px;
+      font-weight: 600;
+      margin-bottom: 6px;
+      color: var(--text-primary);
+    }
+
+    .step-content p {
+      font-size: 15px;
+      color: var(--text-secondary);
+      margin-bottom: 0;
+    }
+
+    /* ==========================================================================
+       7. Аккордеон: Три частых вопроса
+       ========================================================================== */
+    .faq-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .faq-item {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      box-shadow: var(--shadow-card);
+    }
+
+    .faq-trigger {
+      width: 100%;
+      background: transparent;
+      border: none;
+      padding: 20px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      text-align: left;
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--text-primary);
+      transition: background-color 0.2s ease;
+    }
+
+    .faq-trigger:hover {
+      background-color: var(--bg-subtle);
+    }
+
+    .faq-chevron {
+      width: 18px;
+      height: 18px;
+      color: var(--text-muted);
+      flex-shrink: 0;
+      transition: transform 0.25s ease;
+    }
+
+    .faq-item[data-open="true"] .faq-chevron {
+      transform: rotate(180deg);
+    }
+
+    .faq-panel {
+      display: grid;
+      grid-template-rows: 0fr;
+      transition: grid-template-rows 0.25s ease;
+    }
+
+    .faq-item[data-open="true"] .faq-panel {
+      grid-template-rows: 1fr;
+    }
+
+    .faq-panel-inner {
+      overflow: hidden;
+    }
+
+    .faq-answer {
+      padding: 0 24px 20px;
+      font-size: 15px;
+      color: var(--text-secondary);
+      margin: 0;
+    }
+
+    /* ==========================================================================
+       8. Интерактивный тренажёр
+       ========================================================================== */
+    .quiz-card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      padding: 28px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .quiz-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 18px;
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    .quiz-progress-bar {
+      width: 120px;
+      height: 4px;
+      background-color: var(--bg-subtle);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .quiz-progress-fill {
+      height: 100%;
+      background-color: var(--accent-primary);
+      border-radius: 999px;
+      transition: width 0.3s ease;
+    }
+
+    .quiz-question {
+      font-family: var(--font-serif);
+      font-size: 21px;
+      line-height: 1.45;
+      color: var(--text-primary);
+      margin-bottom: 24px;
+    }
+
+    .quiz-options {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .quiz-btn {
+      padding: 14px 18px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+      background-color: var(--bg-card);
+      color: var(--text-primary);
+      font-size: 15px;
+      font-weight: 500;
+      transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+    }
+
+    .quiz-btn:hover:not(:disabled) {
+      background-color: var(--bg-subtle);
+      border-color: var(--accent-primary);
+    }
+
+    .quiz-btn:disabled {
+      cursor: default;
+      opacity: 0.7;
+    }
+
+    .quiz-btn.is-selected-correct {
+      background-color: var(--feedback-correct-bg);
+      border-color: var(--feedback-correct-border);
+      color: var(--feedback-correct-text);
+      opacity: 1;
+    }
+
+    .quiz-btn.is-selected-wrong {
+      background-color: var(--feedback-neutral-bg);
+      border-color: var(--feedback-neutral-border);
+      color: var(--feedback-neutral-text);
+      opacity: 1;
+    }
+
+    .quiz-feedback {
+      margin-top: 20px;
+      padding: 16px 18px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-color);
+      font-size: 15px;
+      line-height: 1.55;
+    }
+
+    .quiz-feedback--correct {
+      background-color: var(--feedback-correct-bg);
+      border-color: var(--feedback-correct-border);
+      color: var(--feedback-correct-text);
+    }
+
+    .quiz-feedback--neutral {
+      background-color: var(--feedback-neutral-bg);
+      border-color: var(--feedback-neutral-border);
+      color: var(--feedback-neutral-text);
+    }
+
+    .quiz-feedback-title {
+      font-weight: 600;
+      margin-bottom: 4px;
+      display: block;
+    }
+
+    .quiz-actions {
+      margin-top: 20px;
+      display: flex;
+      justify-content: flex-end;
+    }
+
+    .btn-primary {
+      padding: 10px 18px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--accent-primary);
+      background-color: var(--accent-primary);
+      color: #FFFFFF;
+      font-size: 14px;
+      font-weight: 500;
+      transition: background-color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .btn-primary:hover {
+      background-color: var(--accent-primary-hover);
+      border-color: var(--accent-primary-hover);
+    }
+
+    [data-theme="dark"] .btn-primary {
+      color: #16181A;
+    }
+
+    .quiz-summary-score {
+      font-family: var(--font-serif);
+      font-size: 26px;
+      margin-bottom: 10px;
+      color: var(--text-primary);
+    }
+
+    .quiz-summary-note {
+      font-size: 15px;
+      color: var(--text-secondary);
+      margin-bottom: 22px;
+    }
+
+    .hidden {
+      display: none;
+    }
+
+    /* ==========================================================================
+       9. Подвал
+       ========================================================================== */
+    .footer {
+      margin-top: 72px;
+      padding-top: 24px;
+      border-top: 1px solid var(--border-color);
+      text-align: center;
+      font-size: 14px;
+      color: var(--text-muted);
+    }
+
+    /* ==========================================================================
+       Короткий ответ, содержание страницы, пояснения и подсказки
+       ========================================================================== */
+    .answer {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-left: 3px solid var(--accent-secondary);
+      border-radius: var(--radius-md);
+      padding: 18px 22px 20px;
+      margin-bottom: 22px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .answer-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 8px;
+    }
+
+    .answer-label {
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--accent-secondary);
+    }
+
+    .btn-copy {
+      background-color: transparent;
+      border: 1px solid var(--border-color);
+      border-radius: 999px;
+      padding: 4px 12px;
+      font-size: 12.5px;
+      color: var(--text-muted);
+      transition: border-color 0.2s ease, color 0.2s ease, background-color 0.2s ease;
+    }
+
+    .btn-copy:hover {
+      border-color: var(--border-strong);
+      color: var(--text-primary);
+      background-color: var(--bg-subtle);
+    }
+
+    .answer p {
+      margin: 0;
+      font-size: 16px;
+      line-height: 1.65;
+      color: var(--text-secondary);
+    }
+
+    .formula-note {
+      margin: 22px 0 0;
+      max-width: 660px;
+      font-size: 14.5px;
+      line-height: 1.65;
+      color: var(--text-muted);
+    }
+
+    .toc {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 28px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border-color);
+    }
+
+    .toc a {
+      padding: 5px 12px;
+      border: 1px solid var(--border-color);
+      border-radius: 999px;
+      background-color: var(--bg-card);
+      color: var(--text-secondary);
+      font-size: 13px;
+      text-decoration: none;
+      transition: border-color 0.2s ease, color 0.2s ease;
+    }
+
+    .toc a:hover {
+      border-color: var(--border-strong);
+      color: var(--text-primary);
+    }
+
+    .note {
+      margin: 18px 0 0;
+      padding: 16px 20px;
+      background-color: var(--bg-subtle);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      font-size: 14.5px;
+      line-height: 1.65;
+      color: var(--text-secondary);
+    }
+
+    .note strong {
+      color: var(--text-primary);
+    }
+
+    .limit-card {
+      border-top: 2px solid var(--border-strong);
+    }
+
+    .quiz-noscript {
+      margin-bottom: 16px;
+      font-size: 14px;
+      color: var(--text-muted);
+    }
+
+    .quiz-btn.is-correct-answer {
+      background-color: var(--feedback-correct-bg);
+      border-color: var(--feedback-correct-border);
+      color: var(--feedback-correct-text);
+      opacity: 1;
+    }
+
+    .footer p {
+      margin-bottom: 0;
+    }
+
+    .footer .footer-small {
+      margin-top: 10px;
+      font-size: 12.5px;
+      line-height: 1.6;
+    }
+
+    /* Якоря из содержания не должны уходить под липкую шапку */
+    :target {
+      scroll-margin-top: 84px;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+
+      *,
+      *::before,
+      *::after {
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+      }
+    }
+
+    /* ==========================================================================
+       Адаптивность для мобильных устройств
+       ========================================================================== */
+    @media (max-width: 680px) {
+      .container {
+        padding: 32px 16px 56px;
+      }
+
+      .section {
+        margin-top: 48px;
+      }
+
+      .formula-box {
+        grid-template-columns: 1fr;
+      }
+
+      .formula-divider {
+        width: 100%;
+        height: 1px;
+      }
+
+      .formula-card {
+        padding: 20px;
+      }
+
+      .grid-2 {
+        grid-template-columns: 1fr;
+      }
+
+      .step-item {
+        grid-template-columns: 36px 1fr;
+        padding: 18px;
+        gap: 12px;
+      }
+
+      .quiz-card {
+        padding: 20px;
+      }
+
+      .quiz-options {
+        grid-template-columns: 1fr;
+      }
+
+      .topbar-label {
+        font-size: 12px;
+      }
+
+      .btn-ghost span {
+        display: none;
+      }
+
+      .btn-ghost {
+        padding: 8px;
+      }
+
+      .answer {
+        padding: 16px 18px 18px;
+      }
+
+      .toc a {
+        font-size: 12.5px;
+      }
+    }
+
+    /* ==========================================================================
+       Стили для печати и сохранения в PDF
+       ========================================================================== */
+    @media print {
+      :root, [data-theme="dark"] {
+        --bg-page: #FFFFFF;
+        --bg-card: #FFFFFF;
+        --bg-subtle: #F7F7F5;
+        --border-color: #D5D5D0;
+        --text-primary: #111111;
+        --text-secondary: #333333;
+        --text-muted: #555555;
+        --accent-primary: #222222;
+        --accent-secondary: #222222;
+        --shadow-card: none;
+      }
+
+      body {
+        background: #FFFFFF;
+        color: #111111;
+        font-size: 11pt;
+        line-height: 1.5;
+      }
+
+      .topbar,
+      .toc,
+      .btn-copy,
+      .quiz-section,
+      .faq-chevron {
+        display: none !important;
+      }
+
+      .container {
+        max-width: 100%;
+        padding: 0;
+      }
+
+      .section {
+        margin-top: 28px;
+        break-inside: avoid;
+      }
+
+      .card,
+      .formula-box,
+      .metaphor-card,
+      .step-item,
+      .faq-item {
+        box-shadow: none;
+        break-inside: avoid;
+      }
+
+      /* Автоматически раскрываем все ответы в FAQ при печати */
+      .faq-panel {
+        display: block !important;
+        grid-template-rows: 1fr !important;
+      }
+
+      .faq-panel-inner {
+        overflow: visible !important;
+      }
+
+      .faq-trigger {
+        padding-bottom: 8px;
+      }
+
+      .footer {
+        margin-top: 32px;
+      }
+    }
+  </style>
 </head>
 <body>
+  <!-- Верхняя панель с названием и кнопками печати и смены темы -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="topbar-label">Шпаргалка по ИИ-инструментам</div>
+      <div class="topbar-actions">
+        <button type="button" class="btn-ghost" id="printBtn" aria-label="Печать или сохранение в PDF">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="6 9 6 2 18 2 18 9"></polyline>
+            <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path>
+            <rect x="6" y="14" width="12" height="8"></rect>
+          </svg>
+          <span>Печать / PDF</span>
+        </button>
 
-  <!-- HERO -->
-  <header class="hero">
-    <div class="wrap">
-      <div class="badge"><span class="dot"></span> Шпаргалка для новичков в ИИ</div>
-      <h1>Что такое <span>Codex</span> и зачем он нужен?</h1>
-      <p class="sub">Простое объяснение без сложных терминов — для тех, кто только начинает знакомиться с искусственным интеллектом.</p>
-      <div class="formula">
-        <span class="pill chat">ChatGPT</span>
-        <span class="arrow">→</span>
-        <span>это про <b>слова</b></span>
-        <span class="arrow">→</span>
-        <span class="pill codex">Codex</span>
-        <span>это про <b>действие</b></span>
+        <button type="button" class="btn-ghost" id="themeBtn" aria-label="Переключить светлую и тёмную тему">
+          <!-- Иконка солнца (показывается в тёмной теме) -->
+          <svg id="iconSun" class="hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <line x1="12" y1="2" x2="12" y2="4"></line>
+            <line x1="12" y1="20" x2="12" y2="22"></line>
+            <line x1="4.93" y1="4.93" x2="6.34" y2="6.34"></line>
+            <line x1="17.66" y1="17.66" x2="19.07" y2="19.07"></line>
+            <line x1="2" y1="12" x2="4" y2="12"></line>
+            <line x1="20" y1="12" x2="22" y2="12"></line>
+            <line x1="4.93" y1="19.07" x2="6.34" y2="17.66"></line>
+            <line x1="17.66" y1="6.34" x2="19.07" y2="4.93"></line>
+          </svg>
+          <!-- Иконка луны (показывается в светлой теме) -->
+          <svg id="iconMoon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+          <span id="themeLabel">Тёмная тема</span>
+        </button>
       </div>
     </div>
   </header>
 
-  <!-- WHAT IS CODEX -->
-  <section>
-    <div class="wrap">
-      <h2 class="sec">Кто такой Codex — в двух словах</h2>
-      <p class="sec-sub">Codex — это ИИ-помощник, который умеет писать компьютерные программы и запускать их. Он превращает твою идею в реально работающий результат.</p>
-      <div class="grid4">
-        <div class="card">
-          <div class="ico">💻</div>
-          <h3>Пишет код</h3>
-          <p>Создаёт сайты, приложения и скрипты с нуля — по описанию на обычном языке.</p>
+  <main class="container">
+    <!-- 1. Главный экран -->
+    <section class="hero" id="top">
+      <h1 class="hero-title">Что такое Codex и зачем он нужен</h1>
+      <p class="hero-subtitle">Спокойное объяснение без сложных терминов — для тех, кто только начинает знакомиться с инструментами искусственного интеллекта.</p>
+
+      <div class="answer">
+        <div class="answer-head">
+          <span class="answer-label">Короткий ответ</span>
+          <button type="button" class="btn-copy" id="copyAnswerBtn">Скопировать</button>
         </div>
-        <div class="card">
-          <div class="ico">🔍</div>
-          <h3>Ищет ошибки</h3>
-          <p>Находит проблему в программе и подсказывает, как её исправить.</p>
+        <p id="answerText">Codex — это ИИ-агент от OpenAI. Вы описываете задачу обычными словами, а он собирает готовый результат: страницу, калькулятор, мини-приложение. Сам запускает его, проверяет и исправляет, пока всё не заработает. Работает в приложении, в браузере, в редакторе кода и в терминале, входит в подписку ChatGPT.</p>
+      </div>
+
+      <div class="formula-box" aria-label="Краткое сравнение ChatGPT и Codex">
+        <div class="formula-card">
+          <span class="formula-name formula-name--chat">ChatGPT</span>
+          <p class="formula-desc">разговор, тексты, объяснения — в одном окне</p>
         </div>
-        <div class="card">
-          <div class="ico">🧠</div>
-          <h3>Объясняет</h3>
-          <p>Рассказывает, как работает чужой код, понятным языком.</p>
-        </div>
-        <div class="card">
-          <div class="ico">⚡</div>
-          <h3>Запускает</h3>
-          <p>Не только пишет, но и выполняет код — и показывает готовый результат.</p>
+        <div class="formula-divider" aria-hidden="true"></div>
+        <div class="formula-card">
+          <span class="formula-name formula-name--codex">Codex</span>
+          <p class="formula-desc">файлы, проверка, правки — до готового результата</p>
         </div>
       </div>
-    </div>
-  </section>
 
-  <!-- COMPARISON -->
-  <section>
-    <div class="wrap">
-      <h2 class="sec">ChatGPT vs Codex</h2>
-      <p class="sec-sub">Одна и та же идея — но разные «профессии».</p>
-      <div class="compare">
-        <div class="cbox chat">
-          <h3>ChatGPT</h3>
-          <div class="tag">«Умный собеседник»</div>
-          <ul>
-            <li>Пишет тексты и отвечает на вопросы</li>
-            <li>Объясняет сложные вещи</li>
-            <li>Помогает с идеями и планами</li>
-            <li>Но «руками» ничего не делает</li>
+      <p class="formula-note">Раньше это объясняли короче: ChatGPT — про слова, Codex — про действие. Хорошая отправная точка, но неточная: ChatGPT тоже умеет запускать код и создавать файлы. Разница — в масштабе. Чат отвечает один раз в диалоге, Codex работает с целым проектом: читает много файлов, вносит правки, проверяет и повторяет.</p>
+
+      <nav class="toc" aria-label="Содержание страницы">
+        <a href="#what">Кто такой Codex</a>
+        <a href="#examples">Что можно сделать</a>
+        <a href="#compare">Чем отличается</a>
+        <a href="#start">Первый шаг</a>
+        <a href="#limits">Где ошибается</a>
+        <a href="#faq">Вопросы</a>
+        <a href="#quiz">Тренажёр</a>
+      </nav>
+    </section>
+
+    <!-- 2. Четыре действия -->
+    <section class="section" id="what" aria-labelledby="actions-heading">
+      <div class="section-header">
+        <h2 class="section-title" id="actions-heading">Кто такой Codex — в четырёх действиях</h2>
+        <p class="section-lead">Codex — это ИИ-инструмент, который по описанию на обычном языке создаёт рабочие страницы, мини-приложения и небольших помощников, сам их запускает, проверяет и доводит до результата.</p>
+      </div>
+
+      <div class="grid-2">
+        <article class="card">
+          <div class="card-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="3" width="18" height="18" rx="2"></rect>
+              <line x1="12" y1="8" x2="12" y2="16"></line>
+              <line x1="8" y1="12" x2="16" y2="12"></line>
+            </svg>
+          </div>
+          <h3 class="card-title">Создаёт с нуля</h3>
+          <p class="card-text">Собирает страницы-визитки, интерактивные памятки, калькуляторы и мини-приложения по обычному текстовому описанию.</p>
+        </article>
+
+        <article class="card">
+          <div class="card-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"></path>
+            </svg>
+          </div>
+          <h3 class="card-title">Находит и сам исправляет ошибки</h3>
+          <p class="card-text">Не просто указывает на проблему, а самостоятельно вносит правку, перепроверяет работу и доводит решение до рабочего состояния.</p>
+        </article>
+
+        <article class="card">
+          <div class="card-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path>
+              <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path>
+            </svg>
+          </div>
+          <h3 class="card-title">Объясняет простым языком</h3>
+          <p class="card-text">Помогает разобраться, как устроен готовый файл, таблица или сайт, даже если вы никогда не изучали программирование.</p>
+        </article>
+
+        <article class="card">
+          <div class="card-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="20 6 9 17 4 12"></polyline>
+            </svg>
+          </div>
+          <h3 class="card-title">Запускает и проверяет результат</h3>
+          <p class="card-text">Не ограничивается советами в чате: тестирует сделанное и показывает готовый рабочий итог.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- 3. Примеры для человека без опыта -->
+    <section class="section" id="examples" aria-labelledby="examples-heading">
+      <div class="section-header">
+        <h2 class="section-title" id="examples-heading">Что можно сделать без опыта в программировании</h2>
+        <p class="section-lead">Четыре повседневных примера в формате «задача обычными словами → готовый результат».</p>
+      </div>
+
+      <div class="grid-2">
+        <article class="card example-card">
+          <h3 class="card-title">Страница-визитка или приглашение</h3>
+          <div class="example-part">
+            <span class="example-label">Вы описываете задачу</span>
+            <p class="card-text">Описываете текстом, какая информация должна быть на странице и какие цвета вам близки.</p>
+          </div>
+          <div class="example-divider" aria-hidden="true"></div>
+          <div class="example-part">
+            <span class="example-label example-label--result">Что получаете</span>
+            <p class="card-text">Готовый файл, который аккуратно открывается в браузере на телефоне и компьютере.</p>
+          </div>
+        </article>
+
+        <article class="card example-card">
+          <h3 class="card-title">Личный калькулятор, трекер или мини-игра</h3>
+          <div class="example-part">
+            <span class="example-label">Вы описываете задачу</span>
+            <p class="card-text">Просите собрать расчёт бюджета поездки, трекер привычек или обучающую игру с карточками для ребёнка.</p>
+          </div>
+          <div class="example-divider" aria-hidden="true"></div>
+          <div class="example-part">
+            <span class="example-label example-label--result">Что получаете</span>
+            <p class="card-text">Рабочее мини-приложение под ваши правила, без рекламы и лишних подписок.</p>
+          </div>
+        </article>
+
+        <article class="card example-card">
+          <h3 class="card-title">Порядок в таблице или папке с файлами</h3>
+          <div class="example-part">
+            <span class="example-label">Вы описываете задачу</span>
+            <p class="card-text">Объясняете, как рассортировать документы, объединить списки или переименовать файлы по дате.</p>
+          </div>
+          <div class="example-divider" aria-hidden="true"></div>
+          <div class="example-part">
+            <span class="example-label example-label--result">Что получаете</span>
+            <p class="card-text">Небольшой помощник, который аккуратно выполняет рутинную обработку за минуты.</p>
+          </div>
+        </article>
+
+        <article class="card example-card">
+          <h3 class="card-title">Аккуратная правка готового сайта</h3>
+          <div class="example-part">
+            <span class="example-label">Вы описываете задачу</span>
+            <p class="card-text">Показываете страницу, где на телефоне съехала кнопка, шрифт кажется мелким или нужен тёмный режим.</p>
+          </div>
+          <div class="example-divider" aria-hidden="true"></div>
+          <div class="example-part">
+            <span class="example-label example-label--result">Что получаете</span>
+            <p class="card-text">Инструмент находит нужное место, вносит изменение и проверяет отображение.</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- 4. Сравнение ChatGPT и Codex -->
+    <section class="section" id="compare" aria-labelledby="compare-heading">
+      <div class="section-header">
+        <h2 class="section-title" id="compare-heading">ChatGPT и Codex — в чём разница</h2>
+        <p class="section-lead">Оба инструмента созданы компанией OpenAI и хорошо дополняют друг друга.</p>
+      </div>
+
+      <div class="grid-2">
+        <article class="card compare-card">
+          <span class="compare-tag compare-tag--chat">Собеседник и помощник для разовых задач</span>
+          <h3 class="compare-title">ChatGPT</h3>
+          <ul class="compare-list">
+            <li>Пишет и редактирует тексты, письма, планы и конспекты.</li>
+            <li>Объясняет сложные темы и помогает сформулировать идеи.</li>
+            <li>Умеет запускать код, строить графики и разбирать загруженные файлы.</li>
+            <li>Работает в рамках диалога: готовый результат вы забираете из чата.</li>
           </ul>
-          <div class="result">🧑‍🏫 Про слова. Даёт знания, но сам работу не выполняет.</div>
-        </div>
+          <p class="compare-note">Удобнее всего, когда нужен текст, разбор, совет или быстрая помощь в переписке.</p>
+        </article>
 
-        <div class="vs-holder"><div class="vs">VS</div></div>
-
-        <div class="cbox codex">
-          <h3>Codex</h3>
-          <div class="tag">«Умный исполнитель»</div>
-          <ul>
-            <li>Пишет компьютерные программы</li>
-            <li>Запускает код и показывает результат</li>
-            <li>Исправляет ошибки</li>
-            <li>Превращает идею в рабочее решение</li>
+        <article class="card compare-card">
+          <span class="compare-tag compare-tag--codex">Исполнитель для сборки и доработки проектов</span>
+          <h3 class="compare-title">Codex</h3>
+          <ul class="compare-list">
+            <li>Собирает готовые веб-страницы, интерактивные памятки и рабочие инструменты.</li>
+            <li>Работает сразу с папкой проекта: читает файлы, правит их и запускает проверки.</li>
+            <li>Сам исправляет сбои и аккуратно вносит правки по вашим замечаниям.</li>
+            <li>Объясняет, что именно сделал, — прямо в процессе работы.</li>
           </ul>
-          <div class="result">🛠️ Про действие. Берёт и делает настоящую работу.</div>
+          <p class="compare-note">Удобнее всего, когда из идеи нужно получить готовый цифровой инструмент.</p>
+        </article>
+      </div>
+
+      <p class="note">Часто удобно сочетать: задумку, тексты и структуру обсудить в ChatGPT, а собирать и доводить до рабочего состояния — в Codex. Это не «или-или», а два разных этапа одной работы.</p>
+    </section>
+
+    <!-- 5. Образ из жизни — мастерская -->
+    <section class="section" id="metaphor" aria-labelledby="metaphor-heading">
+      <div class="section-header">
+        <h2 class="section-title" id="metaphor-heading">Образ из жизни — мастерская</h2>
+        <p class="section-lead">Представьте небольшую мастерскую, в которой есть справочник и мастер.</p>
+      </div>
+
+      <div class="grid-2">
+        <article class="metaphor-card">
+          <h3 class="metaphor-title">ChatGPT — как справочник и консультант</h3>
+          <p class="card-text">Подскажет, из какого дерева лучше сделать стул, начертит схему и подробно объяснит порядок действий. Но сам стул не соберёт.</p>
+        </article>
+
+        <article class="metaphor-card">
+          <h3 class="metaphor-title">Codex — как мастер за верстаком</h3>
+          <p class="card-text">Берёт чертёж и инструменты, собирает настоящий стул, проверяет устойчивость ножек, поправляет неровности и отдаёт готовый предмет.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- 6. Как это выглядит на практике -->
+    <section class="section" id="practice" aria-labelledby="practice-heading">
+      <div class="section-header">
+        <h2 class="section-title" id="practice-heading">Как это выглядит на практике</h2>
+      </div>
+
+      <ol class="steps-list">
+        <li class="step-item">
+          <div class="step-num" aria-hidden="true">01</div>
+          <div class="step-content">
+            <h3>Один аккаунт с ChatGPT</h3>
+            <p>Codex создан той же компанией OpenAI, отдельная регистрация не нужна: доступ связан с вашим аккаунтом ChatGPT. Codex входит в подписку — включая бесплатный тариф с ограничениями; платные планы дают больше запросов. Отдельной подписки именно на Codex нет.</p>
+          </div>
+        </li>
+        <li class="step-item">
+          <div class="step-num" aria-hidden="true">02</div>
+          <div class="step-content">
+            <h3>Понятный интерфейс</h3>
+            <p>Работать можно в приложении на компьютере, прямо в браузере, в редакторе кода и в терминале — выбирайте то, что ближе.</p>
+          </div>
+        </li>
+        <li class="step-item">
+          <div class="step-num" aria-hidden="true">03</div>
+          <div class="step-content">
+            <h3>Общение на обычном русском языке</h3>
+            <p>Вы описываете цель своими словами, смотрите промежуточный вариант и спокойно просите поправить детали — как в диалоге с внимательным специалистом.</p>
+          </div>
+        </li>
+        <li class="step-item">
+          <div class="step-num" aria-hidden="true">04</div>
+          <div class="step-content">
+            <h3>Результат остаётся у вас</h3>
+            <p>Готовые файлы сохраняются на вашем компьютере или в вашей облачной копии проекта. Их можно открыть, отправить, показать, доработать позже.</p>
+          </div>
+        </li>
+      </ol>
+
+      <p class="note"><strong>Чего Codex не делает.</strong> Он не выкладывает сайт в интернет сам. Он создаёт файлы — чтобы получилась ссылка, их нужно опубликовать на GitHub Pages, Netlify или похожем сервисе. Это отдельный шаг, обычно на пять минут.</p>
+    </section>
+
+    <!-- 7. Первый шаг за десять минут -->
+    <section class="section" id="start" aria-labelledby="start-heading">
+      <div class="section-header">
+        <h2 class="section-title" id="start-heading">Первый шаг за десять минут</h2>
+        <p class="section-lead">Самый быстрый способ понять, что это такое, — сделать одну маленькую вещь своими руками.</p>
+      </div>
+
+      <ol class="steps-list">
+        <li class="step-item">
+          <div class="step-num" aria-hidden="true">01</div>
+          <div class="step-content">
+            <h3>Откройте Codex</h3>
+            <p>Зайдите на chatgpt.com/codex или запустите приложение Codex на компьютере. Войдите тем же аккаунтом, что и в ChatGPT.</p>
+          </div>
+        </li>
+        <li class="step-item">
+          <div class="step-num" aria-hidden="true">02</div>
+          <div class="step-content">
+            <h3>Создайте пустую папку</h3>
+            <p>Например, <em>codex-test</em> на рабочем столе. Всё, что Codex сделает, будет лежать здесь — важные документы он не заденет.</p>
+          </div>
+        </li>
+        <li class="step-item">
+          <div class="step-num" aria-hidden="true">03</div>
+          <div class="step-content">
+            <h3>Опишите задачу одной фразой</h3>
+            <p>Например: «Сделай одну HTML-страницу — визитку с моим именем, коротким описанием и кнопкой „написать мне“. Всё в одном файле, без внешних библиотек». Чем конкретнее детали, тем меньше правок.</p>
+          </div>
+        </li>
+        <li class="step-item">
+          <div class="step-num" aria-hidden="true">04</div>
+          <div class="step-content">
+            <h3>Посмотрите и попросите поправить</h3>
+            <p>Откройте файл двойным щелчком. Затем попросите: «поменяй цвет кнопки», «сделай заголовок крупнее», «проверь, как это выглядит на телефоне».</p>
+          </div>
+        </li>
+      </ol>
+
+      <p class="note"><strong>Главный приём.</strong> Если что-то непонятно, спросите тем же сообщением: «объясни, что ты сейчас сделал и как это работает». Codex охотно объясняет — и это лучший способ учиться.</p>
+    </section>
+
+    <!-- 8. Где Codex ошибается -->
+    <section class="section" id="limits" aria-labelledby="limits-heading">
+      <div class="section-header">
+        <h2 class="section-title" id="limits-heading">Где Codex ошибается — и что проверить</h2>
+        <p class="section-lead">Честная часть, без которой шпаргалка была бы рекламой. Всё это не повод не пробовать, а повод проверять.</p>
+      </div>
+
+      <div class="grid-2">
+        <article class="card limit-card">
+          <h3 class="card-title">Уверенно придумывает</h3>
+          <p class="card-text">Может сослаться на несуществующую функцию, библиотеку или ссылку. Проверка — это запуск, а не доверие к тексту. Если страница не открылась, скажите об этом: он исправит.</p>
+        </article>
+
+        <article class="card limit-card">
+          <h3 class="card-title">Не угадывает замысел</h3>
+          <p class="card-text">Формулировка «сделай красиво» работает плохо, а «крупный заголовок, два блока, синяя кнопка справа» — хорошо. Чем конкретнее пожелание, тем ближе результат.</p>
+        </article>
+
+        <article class="card limit-card">
+          <h3 class="card-title">Может задеть лишнее</h3>
+          <p class="card-text">Правка одной части иногда ломает другую. Держите копию папки или работайте через git — тогда любой вариант можно вернуть.</p>
+        </article>
+
+        <article class="card limit-card">
+          <h3 class="card-title">Не заменяет понимание</h3>
+          <p class="card-text">На маленьком проекте можно совсем не читать код. Когда проект растёт, человек, который понимает, что внутри, становится обязательным.</p>
+        </article>
+      </div>
+
+      <p class="note"><strong>Куда уходят файлы.</strong> Всё, что вы показываете Codex, обрабатывается на серверах OpenAI. Не загружайте пароли, документы с чужими персональными данными и материалы, которые нельзя передавать третьим лицам. Для рабочих задач условия уточняйте на тарифах Business и Enterprise.</p>
+    </section>
+
+    <!-- 9. Частые вопросы -->
+    <section class="section" id="faq" aria-labelledby="faq-heading">
+      <div class="section-header">
+        <h2 class="section-title" id="faq-heading">Частые вопросы</h2>
+      </div>
+
+      <div class="faq-list">
+        <div class="faq-item" data-open="false">
+          <button type="button" class="faq-trigger" aria-expanded="false">
+            <span>Нужно ли знать программирование, чтобы начать</span>
+            <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="6 9 12 15 18 9"></polyline>
+            </svg>
+          </button>
+          <div class="faq-panel">
+            <div class="faq-panel-inner">
+              <p class="faq-answer">Нет. Ваша роль — понятно описать задачу, посмотреть результат и сказать, что хочется улучшить. Техническую часть инструмент берёт на себя. Читать код не обязательно, но полезно понимать, что происходит: Codex охотно объясняет свои действия.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="faq-item" data-open="false">
+          <button type="button" class="faq-trigger" aria-expanded="false">
+            <span>Может ли он случайно что-то сломать на компьютере</span>
+            <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="6 9 12 15 18 9"></polyline>
+            </svg>
+          </button>
+          <div class="faq-panel">
+            <div class="faq-panel-inner">
+              <p class="faq-answer">При работе в браузере задачи выполняются в изолированной облачной среде, у которой нет доступа к вашим личным файлам. В приложении на компьютере инструмент запрашивает подтверждение перед важными действиями, а все правки остаются на виду и их можно отменить. Привычка работать в отдельной папке или через git закрывает и этот риск.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="faq-item" data-open="false">
+          <button type="button" class="faq-trigger" aria-expanded="false">
+            <span>Сколько это стоит</span>
+            <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="6 9 12 15 18 9"></polyline>
+            </svg>
+          </button>
+          <div class="faq-panel">
+            <div class="faq-panel-inner">
+              <p class="faq-answer">Отдельной подписки на Codex нет: он входит в тарифы ChatGPT, включая бесплатный — с ограничениями по количеству запросов. Платные личные тарифы стоят примерно от 8 до 20 долларов в месяц, дальше идут тарифы Pro и бизнес-планы. Цены и лимиты зависят от региона и меняются — актуальные смотрите на chatgpt.com/codex/pricing.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="faq-item" data-open="false">
+          <button type="button" class="faq-trigger" aria-expanded="false">
+            <span>Codex — единственный подобный инструмент</span>
+            <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="6 9 12 15 18 9"></polyline>
+            </svg>
+          </button>
+          <div class="faq-panel">
+            <div class="faq-panel-inner">
+              <p class="faq-answer">Нет, это целое направление современных ИИ-помощников для работы с проектами. Рядом с Codex существуют, например, Claude Code, Cursor и Gemini CLI. Принцип работы у них похожий, поэтому, разобравшись с одним, вы легко сориентируетесь и в остальных.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="faq-item" data-open="false">
+          <button type="button" class="faq-trigger" aria-expanded="false">
+            <span>Как из готовых файлов получить ссылку</span>
+            <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="6 9 12 15 18 9"></polyline>
+            </svg>
+          </button>
+          <div class="faq-panel">
+            <div class="faq-panel-inner">
+              <p class="faq-answer">Codex создаёт файлы, но не публикует сайт в интернете. Чтобы получилась ссылка, файлы выкладывают на GitHub Pages, Netlify, Vercel или похожий сервис. Часто проще попросить Codex же: «подскажи по шагам, как выложить это на GitHub Pages» — и он проведёт по инструкции.</p>
+            </div>
+          </div>
         </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- ANALOGY -->
-  <section>
-    <div class="wrap">
-      <h2 class="sec">Аналогия из жизни</h2>
-      <p class="sec-sub">Представь мастерскую: там есть энциклопедия и мастер.</p>
-      <div class="analogy">
-        <div class="an">
-          <div class="emoji">📚</div>
-          <h4>ChatGPT — это энциклопедия</h4>
-          <p>В ней написано, как собрать стул. Но сам стул она не соберёт — только расскажет, как это сделать.</p>
+    <!-- 10. Небольшой тренажёр -->
+    <section class="section quiz-section" id="quiz" aria-labelledby="quiz-heading">
+      <div class="section-header">
+        <h2 class="section-title" id="quiz-heading">Небольшой тренажёр: кого выбрать для задачи</h2>
+        <p class="section-lead">Пять коротких жизненных ситуаций. Выберите инструмент, который подойдёт лучше, и посмотрите короткое пояснение.</p>
+      </div>
+
+      <div class="quiz-card">
+        <noscript>
+          <p class="quiz-noscript">Тренажёр работает на JavaScript. Если он отключён, ничего страшного: остальная страница читается как обычная статья.</p>
+        </noscript>
+
+        <!-- Активный вопрос -->
+        <div id="quizBody">
+          <div class="quiz-meta">
+            <span id="quizCounter">Ситуация 1 из 5</span>
+            <div class="quiz-progress-bar" aria-hidden="true">
+              <div class="quiz-progress-fill" id="quizProgressFill" style="width: 20%;"></div>
+            </div>
+          </div>
+
+          <p class="quiz-question" id="quizQuestion"></p>
+
+          <div class="quiz-options">
+            <button type="button" class="quiz-btn" data-choice="ChatGPT">ChatGPT</button>
+            <button type="button" class="quiz-btn" data-choice="Codex">Codex</button>
+          </div>
+
+          <div class="quiz-feedback hidden" id="quizFeedback" role="status" aria-live="polite">
+            <span class="quiz-feedback-title" id="quizFeedbackTitle"></span>
+            <span id="quizFeedbackText"></span>
+          </div>
+
+          <div class="quiz-actions hidden" id="quizActions">
+            <button type="button" class="btn-primary" id="quizNextBtn">Следующая ситуация</button>
+          </div>
         </div>
-        <div class="an">
-          <div class="emoji">🔧</div>
-          <h4>Codex — это мастер</h4>
-          <p>Мастер читает инструкцию, берёт инструменты — и собирает настоящий стул, на который можно сесть.</p>
+
+        <!-- Итог тренажёра -->
+        <div id="quizSummary" class="hidden">
+          <p class="quiz-summary-score" id="quizScoreText"></p>
+          <p class="quiz-summary-note" id="quizScoreNote"></p>
+          <button type="button" class="btn-primary" id="quizRestartBtn">Пройти ещё раз</button>
         </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- QUIZ -->
-  <section>
-    <div class="wrap">
-      <div class="quiz">
-        <h3>🧪 Проверь себя</h3>
-        <div class="q" data-correct="1">
-          <button data-opt="0">ChatGPT — это про слова и общение</button>
-          <button data-opt="1">Codex — это про слова и общение</button>
-          <button data-opt="2">Codex — это про действия и код</button>
-          <div class="feedback"></div>
-        </div>
-        <div class="q" data-correct="2">
-          <button data-opt="0">Codex — это энциклопедия</button>
-          <button data-opt="1">ChatGPT — это мастер</button>
-          <button data-opt="2">Codex — это мастер</button>
-          <div class="feedback"></div>
-        </div>
-        <div class="q" data-correct="1">
-          <button data-opt="0">Codex только объясняет, как работает код</button>
-          <button data-opt="1">Codex пишет и запускает код</button>
-          <button data-opt="2">Codex не работает с кодом</button>
-          <div class="feedback"></div>
-        </div>
-      </div>
-    </div>
-  </section>
+    <!-- 11. Подвал -->
+    <footer class="footer">
+      <p>Спокойная шпаргалка для первого знакомства с ИИ-инструментами. Обновлено в декабре 2026 года.</p>
+      <p class="footer-small">Не путать: в 2021–2023 годах Codex называли отдельную модель OpenAI для генерации кода, её отключили в 2023-м. Нынешний Codex — самостоятельный продукт, появившийся в 2025 году.</p>
+    </footer>
+  </main>
 
-  <footer>
-    <div class="wrap">
-      Сделано с 💜 для тех, кто только начинает знакомиться с ИИ.
-    </div>
-  </footer>
 
-<script>
-  // Quiz logic
-  document.querySelectorAll('.q').forEach(q => {
-    const correct = parseInt(q.dataset.correct, 10);
-    const fb = q.querySelector('.feedback');
-    q.querySelectorAll('button').forEach(btn => {
-      btn.addEventListener('click', () => {
-        const opt = parseInt(btn.dataset.opt, 10);
-        const isRight = opt === correct;
-        q.querySelectorAll('button').forEach(b => b.classList.remove('correct','wrong'));
-        btn.classList.add(isRight ? 'correct' : 'wrong');
-        fb.classList.add('show', isRight ? 'ok' : 'no');
-        fb.textContent = isRight ? '✅ Верно! Отлично!' : '❌ Не совсем. Аналогия: ChatGPT — это про слова, а Codex — про действие.';
+  <script>
+    (function () {
+      'use strict';
+
+      /* ========================================================================
+         1. Переключение светлой и тёмной темы (с сохранением в localStorage)
+         ======================================================================== */
+      var themeBtn = document.getElementById('themeBtn');
+      var themeLabel = document.getElementById('themeLabel');
+      var iconSun = document.getElementById('iconSun');
+      var iconMoon = document.getElementById('iconMoon');
+
+      function applyTheme(theme) {
+        if (theme === 'dark') {
+          document.documentElement.setAttribute('data-theme', 'dark');
+          iconSun.classList.remove('hidden');
+          iconMoon.classList.add('hidden');
+          themeLabel.textContent = 'Светлая тема';
+        } else {
+          document.documentElement.removeAttribute('data-theme');
+          iconSun.classList.add('hidden');
+          iconMoon.classList.remove('hidden');
+          themeLabel.textContent = 'Тёмная тема';
+        }
+      }
+
+      // Определяем начальную тему: сохранённая или системная
+      var savedTheme = null;
+      try {
+        savedTheme = localStorage.getItem('codex-guide-theme');
+      } catch (e) {
+        savedTheme = null;
+      }
+
+      if (savedTheme === 'dark' || savedTheme === 'light') {
+        applyTheme(savedTheme);
+      } else if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+        applyTheme('dark');
+      } else {
+        applyTheme('light');
+      }
+
+      themeBtn.addEventListener('click', function () {
+        var isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+        var nextTheme = isDark ? 'light' : 'dark';
+        applyTheme(nextTheme);
+        try {
+          localStorage.setItem('codex-guide-theme', nextTheme);
+        } catch (e) {
+          // Игнорируем ошибку, если localStorage недоступен
+        }
       });
-    });
-  });
-</script>
 
+      /* ========================================================================
+         2. Кнопка печати / сохранения в PDF
+         ======================================================================== */
+      var printBtn = document.getElementById('printBtn');
+      printBtn.addEventListener('click', function () {
+        window.print();
+      });
+
+      /* ========================================================================
+         2. Кнопка «Скопировать» короткий ответ
+         ======================================================================== */
+      var copyBtn = document.getElementById('copyAnswerBtn');
+      var answerText = document.getElementById('answerText');
+
+      if (copyBtn && answerText) {
+        var copyTimer = null;
+
+        function markCopied(label) {
+          copyBtn.textContent = label;
+          if (copyTimer) {
+            clearTimeout(copyTimer);
+          }
+          copyTimer = setTimeout(function () {
+            copyBtn.textContent = 'Скопировать';
+          }, 2200);
+        }
+
+        function copyFallback() {
+          var area = document.createElement('textarea');
+          area.value = answerText.textContent.trim();
+          area.setAttribute('readonly', '');
+          area.style.position = 'fixed';
+          area.style.top = '-1000px';
+          document.body.appendChild(area);
+          area.select();
+          try {
+            document.execCommand('copy');
+            markCopied('Скопировано');
+          } catch (e) {
+            markCopied('Выделите вручную');
+          }
+          document.body.removeChild(area);
+        }
+
+        copyBtn.addEventListener('click', function () {
+          var text = answerText.textContent.trim();
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(text).then(function () {
+              markCopied('Скопировано');
+            }, copyFallback);
+          } else {
+            copyFallback();
+          }
+        });
+      }
+
+      /* ========================================================================
+         3. Аккордеон «Частые вопросы»
+         ======================================================================== */
+      var faqTriggers = document.querySelectorAll('.faq-trigger');
+      faqTriggers.forEach(function (trigger) {
+        trigger.addEventListener('click', function () {
+          var item = trigger.closest('.faq-item');
+          var isOpen = item.getAttribute('data-open') === 'true';
+          item.setAttribute('data-open', isOpen ? 'false' : 'true');
+          trigger.setAttribute('aria-expanded', isOpen ? 'false' : 'true');
+        });
+      });
+
+      /* ========================================================================
+         4. Интерактивный тренажёр «Кого выбрать для задачи»
+         ======================================================================== */
+      var cases = [
+        {
+          question: 'Нужно составить спокойное и вежливое письмо коллеге с просьбой перенести встречу на другой день.',
+          correct: 'ChatGPT',
+          explanation: 'Это текстовая задача. ChatGPT быстро поможет подобрать тон и сформулировать аккуратный вариант письма.'
+        },
+        {
+          question: 'Хочется сделать небольшую интерактивную памятку для учеников, которая открывается по ссылке с телефона и работает без интернета.',
+          correct: 'Codex',
+          explanation: 'Здесь нужно собрать готовый рабочий файл, настроить удобное отображение на телефоне и проверить, что все кнопки работают.'
+        },
+        {
+          question: 'В статье попался непонятный термин, и хочется получить простое объяснение на бытовом примере.',
+          correct: 'ChatGPT',
+          explanation: 'Объяснять понятия, приводить примеры и отвечать на уточняющие вопросы в диалоге удобнее всего в ChatGPT.'
+        },
+        {
+          question: 'На готовой странице-визитке съехал заголовок на экране смартфона, и хочется добавить переключатель светлой и тёмной темы.',
+          correct: 'Codex',
+          explanation: 'Это точечная доработка готового проекта. Codex найдёт нужное место в файле, внесёт правку и проверит отображение.'
+        },
+        {
+          question: 'Нужно придумать несколько спокойных идей подарков для близкого человека и набросать короткий текст открытки.',
+          correct: 'ChatGPT',
+          explanation: 'Поиск идей, обсуждение вариантов и работа со словами — основная сильная сторона ChatGPT.'
+        }
+      ];
+
+      var currentIndex = 0;
+      var score = 0;
+      var answered = false;
+
+      var quizBody = document.getElementById('quizBody');
+      var quizSummary = document.getElementById('quizSummary');
+      var quizCounter = document.getElementById('quizCounter');
+      var quizProgressFill = document.getElementById('quizProgressFill');
+      var quizQuestion = document.getElementById('quizQuestion');
+      var quizButtons = document.querySelectorAll('.quiz-btn');
+      var quizFeedback = document.getElementById('quizFeedback');
+      var quizFeedbackTitle = document.getElementById('quizFeedbackTitle');
+      var quizFeedbackText = document.getElementById('quizFeedbackText');
+      var quizActions = document.getElementById('quizActions');
+      var quizNextBtn = document.getElementById('quizNextBtn');
+      var quizScoreText = document.getElementById('quizScoreText');
+      var quizScoreNote = document.getElementById('quizScoreNote');
+      var quizRestartBtn = document.getElementById('quizRestartBtn');
+
+      function renderQuestion() {
+        var item = cases[currentIndex];
+        answered = false;
+
+        quizCounter.textContent = 'Ситуация ' + (currentIndex + 1) + ' из ' + cases.length;
+        quizProgressFill.style.width = (((currentIndex + 1) / cases.length) * 100) + '%';
+        quizQuestion.textContent = item.question;
+
+        quizButtons.forEach(function (btn) {
+          btn.disabled = false;
+          btn.classList.remove('is-selected-correct', 'is-selected-wrong', 'is-correct-answer');
+        });
+
+        quizFeedback.classList.add('hidden');
+        quizFeedback.classList.remove('quiz-feedback--correct', 'quiz-feedback--neutral');
+        quizActions.classList.add('hidden');
+
+        quizNextBtn.textContent = currentIndex === cases.length - 1 ? 'Посмотреть итог' : 'Следующая ситуация';
+      }
+
+      quizButtons.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          if (answered) return;
+          answered = true;
+
+          var choice = btn.getAttribute('data-choice');
+          var item = cases[currentIndex];
+          var isCorrect = choice === item.correct;
+
+          if (isCorrect) {
+            score += 1;
+            btn.classList.add('is-selected-correct');
+            quizFeedback.classList.add('quiz-feedback--correct');
+            quizFeedbackTitle.textContent = 'Верно. Здесь лучше подойдёт ' + item.correct + '.';
+          } else {
+            btn.classList.add('is-selected-wrong');
+            quizFeedback.classList.add('quiz-feedback--neutral');
+            quizFeedbackTitle.textContent = 'Для этой задачи лучше подойдёт ' + item.correct + '.';
+            quizButtons.forEach(function (b) {
+              if (b.getAttribute('data-choice') === item.correct) {
+                b.classList.add('is-correct-answer');
+              }
+            });
+          }
+
+          quizButtons.forEach(function (b) {
+            b.disabled = true;
+          });
+
+          quizFeedbackText.textContent = item.explanation;
+          quizFeedback.classList.remove('hidden');
+          quizActions.classList.remove('hidden');
+        });
+      });
+
+      quizNextBtn.addEventListener('click', function () {
+        if (currentIndex < cases.length - 1) {
+          currentIndex += 1;
+          renderQuestion();
+        } else {
+          showSummary();
+        }
+      });
+
+      function showSummary() {
+        quizBody.classList.add('hidden');
+        quizSummary.classList.remove('hidden');
+        quizScoreText.textContent = 'Результат: ' + score + ' из ' + cases.length;
+
+        if (score === cases.length) {
+          quizScoreNote.textContent = 'Вы точно разделяете задачи для диалога и задачи для сборки проектов. Можно смело пробовать оба инструмента на практике.';
+        } else if (score >= 3) {
+          quizScoreNote.textContent = 'Основная разница уже хорошо понятна. Если коротко: за текстом и советом удобнее идти в ChatGPT, а за готовым файлом или правкой проекта — в Codex.';
+        } else {
+          quizScoreNote.textContent = 'Ничего страшного, в начале инструменты действительно легко перепутать. Достаточно помнить простое правило: ChatGPT помогает словами, а Codex собирает и проверяет готовый результат.';
+        }
+      }
+
+      quizRestartBtn.addEventListener('click', function () {
+        currentIndex = 0;
+        score = 0;
+        quizSummary.classList.add('hidden');
+        quizBody.classList.remove('hidden');
+        renderQuestion();
+      });
+
+      // Инициализируем первый вопрос
+      renderQuestion();
+    })();
+  </script>
 </body>
 </html>
